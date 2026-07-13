@@ -7,7 +7,7 @@
 ## 🚀 Running the Tests
 Execute the entire test suite:
 ```bash
-cargo test
+./scripts/run_tests.sh
 ```
 
 ---

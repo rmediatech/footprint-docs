@@ -39,7 +39,7 @@ Unlike other tools that send your personal information to a server in the cloud,
 ### Step 1: Run the Tool
 Open your terminal and run the command:
 ```bash
-cargo run
+./footprint
 ```
 
 ### Step 2: Fill Out Your Profile (Interactive Wizard)
@@ -79,30 +79,30 @@ Simply copy this text, paste it into an email, and send it to the platform's sup
 * **Want to change your profile details?**
   Run:
   ```bash
-  cargo run -- --reconfigure
+  ./footprint --reconfigure
   ```
 * **Want to guess or generate username combinations automatically?**
   Run name/email based guessing:
   ```bash
-  cargo run -- --guess-usernames
+  ./footprint --guess-usernames
   ```
   Or pass custom seed guesses (e.g. `rick,walker`):
   ```bash
-  cargo run -- --guess-usernames rick,walker
+  ./footprint --guess-usernames rick,walker
   ```
   Or run numerical range sweeps (e.g. `rick.walker.[848040-848050]`):
   ```bash
-  cargo run -- --guess-usernames rick.walker.[848040-848050]
+  ./footprint --guess-usernames rick.walker.[848040-848050]
   ```
 * **Want to quickly append new handles to your profile without the wizard?**
   Run (accepts raw usernames or full profile URLs):
   ```bash
-  cargo run -- --add-usernames https://github.com/rickw,rick_w99
+  ./footprint --add-usernames https://github.com/rickw,rick_w99
   ```
 * **Want to audit a family member's details?**
   Run:
   ```bash
-  cargo run -- family_member.toml
+  ./footprint family_member.toml
   ```
 
 ---

@@ -1,21 +1,18 @@
 # 🚀 Getting Started
 
-Quick guide to building and configuring your local `footprint` setup.
+Quick guide to configuring and running your local `footprint` audit.
 
 ---
 
 ## 📦 1. Compiling the Executable
-First, build the optimized release binary of the application:
-```bash
-cargo build --release
-```
+Generate the optimized release executable `./footprint` in your working directory using the native compiler toolchain.
 
 ---
 
 ## ⚡ 2. First-Time Setup Wizard
 If no local profile file is present in the current working directory, running the application launches an interactive wizard:
 ```bash
-cargo run
+./footprint
 ```
 You will be prompted for:
 1.  **First Name** (e.g. `Jane`)
@@ -34,7 +31,7 @@ Once completed, a pretty-printed TOML config is generated automatically.
 ## ⚙️ 3. Reconfiguring / Updating Your Details
 To update your profile handles or email without editing configuration files manually, run the wizard in reconfigure mode:
 ```bash
-cargo run -- --reconfigure
+./footprint --reconfigure
 ```
 *   Your current profile settings will be loaded as defaults in the prompts.
 *   Simply press `Enter` to keep existing settings, or type a new value to update that specific field.
@@ -42,10 +39,10 @@ cargo run -- --reconfigure
 Alternatively, you can **directly append details** without entering the wizard by using the direct update flags:
 ```bash
 # Add handles to identity.toml directly and immediately run the audit
-cargo run -- --add-usernames handle1,handle2
+./footprint --add-usernames handle1,handle2
 
 # Add allowed platforms to identity.toml directly
-cargo run -- --add-allowed twitter,instagram
+./footprint --add-allowed twitter,instagram
 ```
 
 *Note: You can also pass full profile URLs (e.g. `https://github.com/rickw`) to `--add-usernames` or `--guess-usernames`. Footprint will automatically extract the username, verify the URL is active, and register/use it.*
@@ -55,7 +52,7 @@ cargo run -- --add-allowed twitter,instagram
 ## 👥 4. Multi-Target Audits (Auditing Someone Else)
 To scan another target (like a family member or a client) without changing your main profile, pass the custom profile filename as an argument:
 ```bash
-cargo run -- someone_else.toml
+./footprint someone_else.toml
 ```
 If the file does not exist, the interactive wizard initializes a profile specifically for that filename.
 
@@ -65,12 +62,12 @@ If the file does not exist, the interactive wizard initializes a profile specifi
 If you don't remember your exact handles or only have a partial name, you can run Footprint with the `-g` / `--guess-usernames` flag:
 ```bash
 # Run permutations using your name and email prefix as seeds
-cargo run -- --guess-usernames
+./footprint --guess-usernames
 
 # Run permutations with custom command line seed guesses (e.g. rick, walker)
-cargo run -- --guess-usernames rick,walker
+./footprint --guess-usernames rick,walker
 
 # Run numerical suffix range sweeps (e.g. searching for rick.walker.848000 through rick.walker.848100)
-cargo run -- --guess-usernames rick.walker.[848000-848100] -p facebook
+./footprint --guess-usernames rick.walker.[848000-848100] -p facebook
 ```
 This dynamically generates and sweeps common permutations of your name, email prefix, and custom seeds across the web (e.g. `rickwalker`, `rwalker`, `ichglauben`), supporting bracketed range expressions (`[min-max]`) to sweep numerical handles you might have forgotten.
