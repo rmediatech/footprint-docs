@@ -4,7 +4,7 @@ Comprehensive scenarios showing how to execute audits, configure authorized pres
 
 ```mermaid
 flowchart TD
-    Start([🚀 Start Scan]) --> CheckProfile{📂 profile exists?}
+    Start("[🚀 Start Scan]") --> CheckProfile{📂 profile exists?}
     CheckProfile -- No --> Wizard[🧙 Run Setup Wizard]
     Wizard --> SaveProfile[💾 Save identity.toml]
     CheckProfile -- Yes --> LoadProfile[📖 Load identity.toml]
@@ -26,7 +26,7 @@ flowchart TD
     Result -- No --> Clean[🎉 Status: Clean]
     Draft --> SaveDb[🗄️ Save to footprint.db]
     Clean --> SaveDb
-    SaveDb --> End([🏁 Finished])
+    SaveDb --> End("[🏁 Finished]")
 ```
 
 ---
