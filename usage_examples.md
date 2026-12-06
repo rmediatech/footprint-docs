@@ -197,7 +197,7 @@ If you copy a full profile URL from a web search or browser, you can pass the UR
 ```
 
 ### Example 5: Handling Allowed Platforms directly in TOML
-You can manually customize [/identity.toml](file:///home/emhcet/private/projects/desktop/rust/footprint/identity.toml) using any text editor:
+You can manually customize [/identity.toml](file://$HOME/identity.toml) using any text editor:
 ```toml
 first_name = "John"
 last_name = "Smith"
