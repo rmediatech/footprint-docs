@@ -100,7 +100,7 @@ Expose alerts and generate remediation request letters for any detected exposure
 ```text
 $ ./target/release/footprint
 Loaded identity profile for John Smith.
-[*] Active Network Link: wlp0s20f3 (Local IP: 192.168.1.57, Gateway: 192.168.1.1, Subnet: 192.168.1.0/24)
+[*] Active Network Link: eth0 (Local IP: 192.168.1.50, Gateway: 192.168.1.1, Subnet: 192.168.1.0/24)
 
 Scanning exposures...
 
